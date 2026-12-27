@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permit Central Arizona — Yesterday's permits. Your trade. 7 AM.</title>
+<meta name="description" content="Every morning at 7 AM, Arizona contractors get a short list of yesterday's building permits — filtered to their trade and their cities — while the work is still winnable.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo-lockup.svg" alt="Permit Central Arizona">
+    </div>
+    <nav class="header-nav">
+      <a href="#how">How it works</a>
+      <a href="#sample">Sample</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-small" href="#sample-form">Get a free sample</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Yesterday's building permits.<br>Your trade. Your cities.<br>In your inbox at 7 AM.</h1>
+      <p class="hero-sub">Cities publish building permits every day, for free. A permit is the earliest public signal that paid work is about to happen at a specific address — usually before the next trade has been hired. We pull the Arizona feeds nightly, tag every permit by the trades it creates work for, and email you only the ones you can act on.</p>
+      <div class="hero-cta">
+        <a class="btn btn-large" href="#sample-form">Send me a free sample</a>
+        <a class="btn btn-ghost btn-large" href="#sample">See a sample digest</a>
+      </div>
+      <p class="hero-note">Free sample = yesterday's real permits for your trade, in your cities. No card. No sales call required.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="section">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>We pull the feeds nightly</h3>
+          <p>Automated pulls from the permit feeds Arizona cities publish for reuse — Mesa, Phoenix, Scottsdale, Chandler, Tempe, Peoria, Tucson and more as each feed is verified live.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>We tag the work — including the next trade</h3>
+          <p>A pool permit is not just a pool job. It is next month's fence, landscaping and outdoor-living work — and the pool builder has usually not sold those yet. Every permit is tagged to its own trade <em>and</em> the adjacent trades that follow it.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>You get a short list at 7 AM</h3>
+          <p>Only permits matching your trades and your cities. Each one carries the address, permit type, a plain-English description, the issue date, the permit holder as published, and a one-line note on why it is your job and what to do first.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <h3>You work it while it's fresh</h3>
+          <p>Call script, text script and a door-knock note are included with every subscription, in English and Spanish. The first contractor to show up usually wins the follow-on work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE -->
+  <section id="sample" class="section section-alt">
+    <div class="wrap">
+      <h2>What a digest looks like</h2>
+      <p class="sample-flag">SAMPLE — illustrative format only. Street numbers are redacted. Live digests are generated from the actual city feeds for your trades and cities, with full addresses as published in the public record.</p>
+
+      <div class="controls">
+        <label>Your trade
+          <select id="tradeSelect">
+            <option value="fence">Fencing</option>
+            <option value="landscaping">Landscaping / Hardscape</option>
+            <option value="pool">Pool building</option>
+            <option value="roofing">Roofing</option>
+            <option value="solar">Solar</option>
+            <option value="hvac">HVAC</option>
+            <option value="electrical">Electrical</option>
+            <option value="plumbing">Plumbing</option>
+            <option value="remodel">Remodeling / GC</option>
+            <option value="new_construction">New construction</option>
+          </select>
+        </label>
+        <label>Your city
+          <select id="citySelect">
+            <option value="Mesa">Mesa</option>
+            <option value="Phoenix">Phoenix</option>
+            <option value="Scottsdale">Scottsdale</option>
+            <option value="Chandler">Chandler</option>
+            <option value="Tempe">Tempe</option>
+            <option value="Gilbert">Gilbert</option>
+            <option value="Peoria">Peoria</option>
+            <option value="Surprise">Surprise</option>
+            <option value="Glendale">Glendale</option>
+            <option value="Tucson">Tucson</option>
+          </select>
+        </label>
+      </div>
+
+      <table class="sample-table">
+        <thead>
+          <tr><th>Signal</th><th>City / ZIP</th><th>Address</th><th>What was permitted</th><th>Why it's your job</th></tr>
+        </thead>
+        <tbody id="sampleBody"><!-- rows rendered by app.js from clearly-labeled SAMPLE data --></tbody>
+      </table>
+      <p class="sample-note" id="sampleNote"></p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <p class="section-sub">Flat monthly. No per-lead fees, no bidding, no annual membership, no contract. Cancel anytime.</p>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Daily Feed</h3>
+          <p class="price">$99<span>/mo</span></p>
+          <ul>
+            <li>7 AM daily digest, every permit matching your trades + adjacent trades</li>
+            <li>One metro bundle (Phoenix metro or Tucson)</li>
+            <li>Full addresses + permit holder, as published</li>
+            <li>Call, text and door-knock scripts (EN/ES)</li>
+            <li>Email delivery — no portal to log into</li>
+          </ul>
+          <a class="btn" href="#sample-form">Start with a free sample</a>
+        </div>
+        <div class="tier tier-featured">
+          <h3>Curated</h3>
+          <p class="price">$299<span>/mo</span></p>
+          <ul>
+            <li>Everything in Daily Feed</li>
+            <li>Weekly hand-picked Top 10 — only the permits worth a truck roll</li>
+            <li>Phone number for each Top-10 lead, where findable from public/business records</li>
+            <li>A written call plan for every lead: who to call, why, and what to say first</li>
+            <li>CRM pipeline with follow-up sequences loaded for you</li>
+            <li>Dead-number replacement on Top-10 leads</li>
+          </ul>
+          <a class="btn" href="#sample-form">Start with a free sample</a>
+        </div>
+      </div>
+      <p class="cap-note"><strong>Territories are capped at 3 contractors per trade, per territory.</strong> When a trade/territory fills, it closes — we would rather keep the list short and useful than sell the same streets to everyone. One booked job typically covers many months of either plan; the math only has to work once.</p>
+    </div>
+  </section>
+
+  <!-- FREE SAMPLE FORM -->
+  <section id="sample-form" class="section section-alt">
+    <div class="wrap narrow">
+      <h2>Get yesterday's permits for your trade — free</h2>
+      <p>Tell us your trade and your main city. We generate the sample from the same live feed subscribers get, and it lands the next morning.</p>
+      <form id="sampleRequestForm" novalidate>
+        <label>Full name *
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label>Company *
+          <input type="text" name="company" required autocomplete="organization">
+        </label>
+        <label>Trade *
+          <select name="trade" required>
+            <option value="">Choose your trade…</option>
+            <option value="fence">Fencing</option>
+            <option value="landscaping">Landscaping / Hardscape</option>
+            <option value="pool">Pool building</option>
+            <option value="roofing">Roofing</option>
+            <option value="solar">Solar</option>
+            <option value="hvac">HVAC</option>
+            <option value="electrical">Electrical</option>
+            <option value="plumbing">Plumbing</option>
+            <option value="remodel">Remodeling / GC</option>
+            <option value="new_construction">New construction</option>
+            <option value="other">Other home-service trade</option>
+          </select>
+        </label>
+        <label>Main city *
+          <select name="city" required>
+            <option value="">Choose your city…</option>
+            <option>Mesa</option><option>Phoenix</option><option>Scottsdale</option>
+            <option>Chandler</option><option>Tempe</option><option>Gilbert</option>
+            <option>Peoria</option><option>Surprise</option><option>Glendale</option>
+            <option>Tucson</option><option>Other / multiple</option>
+          </select>
+        </label>
+        <label>Email *
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>Mobile phone (for the sample follow-up text)
+          <input type="tel" name="phone" autocomplete="tel">
+        </label>
+        <label class="check">
+          <input type="checkbox" name="consent" required>
+          <span>Yes — email me the free sample and a short follow-up sequence about Permit Central Arizona. I can unsubscribe anytime. *</span>
+        </label>
+        <button class="btn btn-large" type="submit">Send my free sample</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+      <p class="form-fineprint">Prototype note: on this local build the form saves your request to a local file/local storage only — nothing is sent anywhere and no sample is emailed until the service is activated by the owner.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="wrap narrow">
+      <h2>Honest answers</h2>
+
+      <details>
+        <summary>Where does this data come from?</summary>
+        <p>Public records. Arizona cities publish building permit feeds for reuse (open-data APIs and ArcGIS services). Every lead cites its source — city, permit number, issue date — so you can verify it against the city's own portal in one click.</p>
+      </details>
+
+      <details>
+        <summary>Are these exclusive leads?</summary>
+        <p>No, and we won't pretend otherwise. Permits are public records; anyone can look them up, and other services sell permit data too. What we sell is the work around the data: the nightly pull, the trade + adjacent-trade tagging, the 7 AM delivery, the scripts, and — on Curated — the call plans. We also cap subscriptions at 3 contractors per trade per territory, which no national feed does.</p>
+      </details>
+
+      <details>
+        <summary>Is this the same as buying homeowner leads from Angi?</summary>
+        <p>No. Marketplace leads are sold after a homeowner asks for quotes, and the same lead goes to 3–8 contractors at once, per lead. A permit fires <em>before</em> the follow-on trades are hired. You are not bidding against everyone who bought the same form-fill — you are showing up first on work that has already been approved and funded enough to pull a permit.</p>
+      </details>
+
+      <details>
+        <summary>Why do I get permits for jobs that aren't my trade?</summary>
+        <p>On purpose. The permit holder usually already has their job. The money for you is in what comes next: a pool needs a fence (Arizona pool-barrier rules) and landscaping; a new roof opens solar and gutters; a new build opens HVAC, electrical, plumbing and roofing. Your digest tags both — your own trade's permits, and the adjacent permits that create your work 30–90 days out.</p>
+      </details>
+
+      <details>
+        <summary>Do I get the homeowner's phone number?</summary>
+        <p>Sometimes — where the public record publishes a phone, it's included. Most permit records publish the address and the permit holder/applicant name, not a homeowner phone. We never invent contact data. On the Curated plan, Top-10 leads include a phone number where one can be found from public and business records, plus a call plan; the Daily Feed gives you the address, the holder, and the knock/call scripts to work it.</p>
+      </details>
+
+      <details>
+        <summary>Which cities are live?</summary>
+        <p>Mesa is the launch market. Phoenix, Tempe, Scottsdale, Chandler and Peoria follow, then Gilbert, Surprise, Glendale and Tucson. We never sell a territory before its feed is verified live — if a city's feed goes down, we say so and pause that territory honestly.</p>
+      </details>
+
+      <details>
+        <summary>What if it doesn't work for me?</summary>
+        <p>Start with the free sample — yesterday's real permits for your trade. Then month to month, cancel anytime, no contract and no per-lead charges you didn't choose. If you don't work the list, cancel; a list nobody calls doesn't book jobs, and we'd rather tell you that up front.</p>
+      </details>
+
+      <details>
+        <summary>Do you work in Spanish?</summary>
+        <p>Yes. Digests, scripts and follow-up sequences are available in English and Spanish. Arizona is a bilingual market; this service is built that way from day one.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Permit Central Arizona</strong> — a Blair Digital Studios service. Permit data is aggregated from public open-data sources published by Arizona city and county governments. Permit Central Arizona is an independent company and is not affiliated with, endorsed by, or acting on behalf of any government agency. Subscribers are responsible for compliance with TCPA, CAN-SPAM and Do-Not-Call rules when contacting anyone identified through this service.</p>
+    <p class="footer-status">LOCAL PROTOTYPE — NOT DEPLOYED. Sample data on this page is illustrative and labeled as such.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
