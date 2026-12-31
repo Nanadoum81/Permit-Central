@@ -1,21 +1,17 @@
-/* Permit Central Arizona — local prototype behavior.
-   SAMPLE rows below are ILLUSTRATIVE ONLY: street numbers redacted, no real
-   permit numbers, no real people. Live digests are generated from the real
-   city feeds by ../digest/generate_digest.py. */
-
+/* Permit Central Arizona — Arizona market of Lead Central. */
 const SAMPLE_ROWS = {
   fence: [
     { signal: "POOL", addr: "84•• E •••••• Dr", what: "New residential pool permit issued", why: "Arizona pool-barrier rules mean a fence is required — and it is rarely sold with the pool. Call the builder today." },
     { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "New Valley homes need block walls / view fencing. Get to the builder before the backyard package is set." },
-    { signal: "ADDITION", addr: "61•• N •••••• St", what: "Room addition permit issued", why: "Additions tear up side yards and gates. Fence repair/replacement follows completion." }
+    { signal: "ADDITION", addr: "61•• N •••••• St", what: "Room addition permit issued", why: "Additions tear up side yards and gates. Fence repair or replacement follows completion." }
   ],
   landscaping: [
-    { signal: "POOL", addr: "84•• E •••••• Dr", what: "New residential pool permit issued", why: "Landscaping and hardscape are rarely contracted at dig stage. This is your job in 30–60 days — open the conversation now." },
+    { signal: "POOL", addr: "84•• E •••••• Dr", what: "New residential pool permit issued", why: "Landscaping and hardscape are rarely contracted at dig stage. Open the conversation now." },
     { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "The builder sets the front yard; the backyard is the open opportunity." },
     { signal: "ADDITION", addr: "61•• N •••••• St", what: "Room addition permit issued", why: "Yard restoration and irrigation follow completion." }
   ],
   pool: [
-    { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "Backyard is unbuilt. Homeowners plan pools in the first year — be the name they already know." },
+    { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "Backyard is unbuilt. Homeowners plan pools in year one — be the name they already know." },
     { signal: "REMODEL", addr: "47•• E •••••• Ave", what: "Major remodel permit issued", why: "Remodel budgets often extend outdoors. Ask about the backyard while trades are on site." }
   ],
   roofing: [
@@ -24,76 +20,108 @@ const SAMPLE_ROWS = {
     { signal: "SOLAR", addr: "90•• W •••••• Rd", what: "Rooftop solar permit issued", why: "Solar installers check roof condition first — be their referral roofer." }
   ],
   solar: [
-    { signal: "PANEL UPGRADE", addr: "35•• N •••••• St", what: "Electrical service / panel upgrade permit issued", why: "Panel upgrades are the classic solar-ready signal. This homeowner is investing in the house now." },
-    { signal: "NEW ROOF", addr: "71•• E •••••• Dr", what: "Re-roof permit issued", why: "Best solar moment there is: roof is new, warranty clock is clean. Call before another solar company does." },
+    { signal: "PANEL UPGRADE", addr: "35•• N •••••• St", what: "Electrical service / panel upgrade permit issued", why: "Panel upgrades are a strong solar-ready signal. This homeowner is investing in the home now." },
+    { signal: "NEW ROOF", addr: "71•• E •••••• Dr", what: "Re-roof permit issued", why: "Roof is new and ready for solar installation." },
     { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "New-build owners are prime solar buyers in year one." }
   ],
   hvac: [
-    { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "Install today becomes your service contract for a decade." },
-    { signal: "REMODEL", addr: "47•• E •••••• Ave", what: "Major remodel permit issued", why: "Remodels sequence directly into HVAC change-outs and additions." }
+    { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "Early builder outreach puts your company in line for mechanical work and long-term service." },
+    { signal: "REMODEL", addr: "47•• E •••••• Ave", what: "Major remodel permit issued", why: "Remodels sequence directly into HVAC change-outs and duct modifications." }
   ],
   electrical: [
-    { signal: "POOL", addr: "84•• E •••••• Dr", what: "New residential pool permit issued", why: "Pools pull pumps, lighting, and often panel work behind them." },
-    { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "EV chargers, hot tubs and workshops follow move-in — be first in the panel." },
-    { signal: "REMODEL", addr: "47•• E •••••• Ave", what: "Major remodel permit issued", why: "Kitchen and addition work almost always needs electrical." }
+    { signal: "POOL", addr: "84•• E •••••• Dr", what: "New residential pool permit issued", why: "Pools pull pumps, lighting, and often electrical panel work behind them." },
+    { signal: "REMODEL", addr: "47•• E •••••• Ave", what: "Major remodel permit issued", why: "Remodels trigger circuits, lighting, and service upgrades." }
   ],
   plumbing: [
-    { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "Builder relationships start here; service work follows for years." },
-    { signal: "REMODEL", addr: "47•• E •••••• Ave", what: "Major remodel permit issued", why: "Kitchen/bath remodels are plumbing jobs wearing a GC hat." }
+    { signal: "ADDITION", addr: "61•• N •••••• St", what: "Room addition permit issued", why: "Additions often require supply, drain, and water-heater work." },
+    { signal: "REMODEL", addr: "47•• E •••••• Ave", what: "Major remodel permit issued", why: "Kitchen and bath remodels need fixture and rough-in plumbing." }
   ],
   remodel: [
-    { signal: "ADDITION", addr: "61•• N •••••• St", what: "Room addition permit issued", why: "Names the owner and scope early — adjacent remodel work on the same street follows." },
-    { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "Casitas, patio covers and finish-outs follow new builds." }
+    { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "Connect with active owners and builders pulling residential permits." },
+    { signal: "REMODEL", addr: "47•• E •••••• Ave", what: "Major remodel permit issued", why: "Follow-on finish trades and specialty work open right behind structural permits." }
   ],
   new_construction: [
-    { signal: "ADDITION", addr: "61•• N •••••• St", what: "Room addition permit issued", why: "Addition owners are proven spenders in your exact trade area." },
-    { signal: "REMODEL", addr: "47•• E •••••• Ave", what: "Major remodel permit issued", why: "Scope often grows mid-project. Be the GC they call." }
+    { signal: "NEW BUILD", addr: "23•• S •••••• Ln", what: "New single-family home permit issued", why: "Early-stage ground-up permit with address and scope published by the city." }
   ]
 };
 
-const CITY_ZIPS = { Mesa: "85205", Phoenix: "85032", Scottsdale: "85259", Chandler: "85286", Tempe: "85282", Gilbert: "85295", Peoria: "85383", Surprise: "85379", Glendale: "85306", Tucson: "85710" };
+const CITY_ZIPS = {
+  Mesa: "85207", Phoenix: "85016", Scottsdale: "85251", Chandler: "85224",
+  Tempe: "85281", Gilbert: "85234", Peoria: "85382", Tucson: "85711"
+};
 
 function renderSample() {
   const trade = document.getElementById("tradeSelect").value;
   const city = document.getElementById("citySelect").value;
-  const rows = SAMPLE_ROWS[trade] || SAMPLE_ROWS.fence;
-  const body = document.getElementById("sampleBody");
-  body.innerHTML = rows.map(r =>
-    `<tr><td class="signal">${r.signal}</td><td>${city} ${CITY_ZIPS[city] || ""}</td><td>${r.addr}</td><td>${r.what}</td><td>${r.why}</td></tr>`
+  const rows = SAMPLE_ROWS[trade] || SAMPLE_ROWS.roofing;
+  const zip = CITY_ZIPS[city] || "";
+  document.getElementById("sampleBody").innerHTML = rows.map(r =>
+    `<tr><td class="signal">${r.signal}</td><td>${city} ${zip}</td><td>${r.addr}</td><td>${r.what}</td><td>${r.why}</td></tr>`
+  ).join("");
+  document.getElementById("sampleCards").innerHTML = rows.map(r =>
+    `<article class="scard"><div class="top"><span>${r.signal}</span><span>${city} ${zip}</span></div><div class="addr">${r.addr}</div><p><strong>${r.what}</strong></p><p>${r.why}</p></article>`
   ).join("");
   document.getElementById("sampleNote").textContent =
-    `SAMPLE rows for ${trade.replace("_", " ")} in ${city} — format illustration only. Subscribers receive the real permits issued yesterday, matched to their trades (including adjacent trades) and their cities.`;
+    `Illustrative format for ${trade.replace("_", " ")} in ${city}. Subscribers receive real public permits issued yesterday, matched to their trade and territory.`;
 }
+
 document.getElementById("tradeSelect").addEventListener("change", renderSample);
 document.getElementById("citySelect").addEventListener("change", renderSample);
 renderSample();
 
-/* ---- Free sample capture form -------------------------------------------
-   Prototype behavior: POST to the local capture server (capture_server.py)
-   which appends to sample-requests.json + sample-requests.csv in this
-   folder. If the page was opened as a plain file, fall back to localStorage
-   and offer a CSV download. Nothing leaves this machine either way. */
+const SUPABASE_EDGE_ENDPOINT = "https://evrzrolchmycmkrwjcjk.supabase.co/functions/v1/submit-lead";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV2cnpyb2xjaG15Y21rcndqY2prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3NDM1MTMsImV4cCI6MjExNDMxOTUxM30.BrXEqwcxSAEJL_feS0SwY8WAA-1PNkXHbBTXcH8oZr8";
+
 const form = document.getElementById("sampleRequestForm");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = document.getElementById("formMsg");
-  if (!form.checkValidity()) { msg.textContent = "Please complete the required fields (marked *)."; form.reportValidity(); return; }
+  if (!form.checkValidity()) {
+    msg.textContent = "Please complete the required fields (marked *).";
+    form.reportValidity();
+    return;
+  }
   const data = Object.fromEntries(new FormData(form).entries());
   data.consent = true;
   data.requested_at = new Date().toISOString();
   data.source = "permitcentralaz.com";
-  data.tags = "permitcentralaz.com, inquiry, sample-request";
+  data.tags = "permitcentralaz.com, leadcentralaz.com, inquiry, sample-request";
+
+  const dbRecord = {
+    request_type: "sample",
+    source: "permitcentralaz.com",
+    feed: "Permit Central Arizona",
+    short_plan: "Permit Central Arizona sample",
+    name: data.name || "",
+    business: data.company || "",
+    email: data.email || "",
+    phone: data.phone || "",
+    trade: data.trade || "",
+    territory: data.city || ""
+  };
+
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   msg.textContent = "Sending your request…";
+
   try {
-    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
-    const out = await res.json().catch(() => ({}));
-    if (String(out.success) !== "true") throw new Error("delivery");
-    msg.textContent = "Thanks — your sample request is in. We'll reply with yesterday's real permits for your trade and city.";
+    const [w3, sb] = await Promise.all([
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      }).then(r => r.json().catch(() => ({}))).then(o => String(o.success) === "true").catch(() => false),
+      fetch(SUPABASE_EDGE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json", "apikey": SUPABASE_ANON_KEY },
+        body: JSON.stringify(dbRecord)
+      }).then(r => r.json().catch(() => ({}))).then(o => o && o.ok === true).catch(() => false)
+    ]);
+    if (!w3 && !sb) throw new Error("delivery");
+    msg.textContent = "Thanks — your sample request is in. We will reply with yesterday's real permits for your trade and city.";
     form.reset();
   } catch (err) {
-    msg.textContent = "We couldn't confirm your request went through just now. Please try once more in a moment — your details are still in the form.";
+    msg.textContent = "We could not confirm your request went through just now. Please try once more in a moment — your details are still in the form.";
   } finally {
     button.disabled = false;
   }
