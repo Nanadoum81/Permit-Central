@@ -81,30 +81,20 @@ form.addEventListener("submit", async (e) => {
   const data = Object.fromEntries(new FormData(form).entries());
   data.consent = true;
   data.requested_at = new Date().toISOString();
-  data.source = "landing-page-local-prototype";
+  data.source = "permitcentralaz.com";
+  data.tags = "permitcentralaz.com, inquiry, sample-request";
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  msg.textContent = "Sending your request…";
   try {
-    const res = await fetch("/api/sample-request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-    if (!res.ok) throw new Error("server " + res.status);
-    msg.textContent = "Request saved locally. (Prototype: no email is sent until the service is activated.)";
+    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+    const out = await res.json().catch(() => ({}));
+    if (String(out.success) !== "true") throw new Error("delivery");
+    msg.textContent = "Thanks — your sample request is in. We'll reply with yesterday's real permits for your trade and city.";
     form.reset();
   } catch (err) {
-    const key = "pca_sample_requests";
-    const existing = JSON.parse(localStorage.getItem(key) || "[]");
-    existing.push(data);
-    localStorage.setItem(key, JSON.stringify(existing));
-    msg.innerHTML = "Request saved in this browser (local prototype). " +
-      '<a href="#" id="dlCsv">Download all saved requests as CSV</a>';
-    document.getElementById("dlCsv").addEventListener("click", (ev) => {
-      ev.preventDefault();
-      const rows = JSON.parse(localStorage.getItem(key) || "[]");
-      const cols = ["requested_at", "name", "company", "trade", "city", "email", "phone", "consent", "source"];
-      const csv = [cols.join(",")].concat(rows.map(r => cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      a.download = "sample-requests.csv";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-    form.reset();
+    msg.textContent = "We couldn't confirm your request went through just now. Please try once more in a moment — your details are still in the form.";
+  } finally {
+    button.disabled = false;
   }
 });

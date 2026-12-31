@@ -105,12 +105,12 @@
         </label>
       </div>
 
-      <table class="sample-table">
+      <div class="table-scroll"><table class="sample-table">
         <thead>
           <tr><th>Signal</th><th>City / ZIP</th><th>Address</th><th>What was permitted</th><th>Why it's your job</th></tr>
         </thead>
         <tbody id="sampleBody"><!-- rows rendered by app.js from clearly-labeled SAMPLE data --></tbody>
-      </table>
+      </table></div>
       <p class="sample-note" id="sampleNote"></p>
     </div>
   </section>
@@ -119,35 +119,34 @@
   <section id="pricing" class="section">
     <div class="wrap">
       <h2>Pricing</h2>
-      <p class="section-sub">Flat monthly. No per-lead fees, no bidding, no annual membership, no contract. Cancel anytime.</p>
+      <p class="section-sub">Monthly or annual, sold per trade. No per-lead fees, no bidding, no contract. Cancel anytime.</p>
       <div class="tiers">
         <div class="tier">
-          <h3>Daily Feed</h3>
-          <p class="price">$99<span>/mo</span></p>
+          <h3>Lead Feed</h3>
+          <p class="price">$149<span>/mo</span></p>
           <ul>
-            <li>7 AM daily digest, every permit matching your trades + adjacent trades</li>
-            <li>One metro bundle (Phoenix metro or Tucson)</li>
+            <li>One trade in one exclusive territory</li>
+            <li>7 AM daily digest plus CSV</li>
             <li>Full addresses + permit holder, as published</li>
-            <li>Call, text and door-knock scripts (EN/ES)</li>
             <li>Email delivery — no portal to log into</li>
+            <li><strong>$1,490/year</strong> &middot; 2 months free</li>
           </ul>
-          <a class="btn" href="#sample-form">Start with a free sample</a>
+          <a class="btn" href="https://leadcentralaz.com/permit-central.html#order">Order Lead Feed</a>
         </div>
         <div class="tier tier-featured">
-          <h3>Curated</h3>
+          <h3>Lead Feed Metro</h3>
           <p class="price">$299<span>/mo</span></p>
           <ul>
-            <li>Everything in Daily Feed</li>
-            <li>Weekly hand-picked Top 10 — only the permits worth a truck roll</li>
-            <li>Phone number for each Top-10 lead, where findable from public/business records</li>
-            <li>A written call plan for every lead: who to call, why, and what to say first</li>
-            <li>CRM pipeline with follow-up sequences loaded for you</li>
-            <li>Dead-number replacement on Top-10 leads</li>
+            <li>One trade across a full metro</li>
+            <li>7 AM daily digest plus CSV</li>
+            <li>Full addresses + permit holder, as published</li>
+            <li>Email delivery — no portal to log into</li>
+            <li><strong>$2,990/year</strong> &middot; 2 months free</li>
           </ul>
-          <a class="btn" href="#sample-form">Start with a free sample</a>
+          <a class="btn" href="https://leadcentralaz.com/permit-central.html#order">Order Lead Feed Metro</a>
         </div>
       </div>
-      <p class="cap-note"><strong>Territories are capped at 3 contractors per trade, per territory.</strong> When a trade/territory fills, it closes — we would rather keep the list short and useful than sell the same streets to everyone. One booked job typically covers many months of either plan; the math only has to work once.</p>
+      <p class="cap-note">Annual plans include 2 months free. After you order, we email you an official Lead Central invoice, payable by ACH bank transfer or domestic wire. Permit Central Arizona is one market of <a href="https://leadcentralaz.com/">Lead Central</a>, permit leads for contractors across the U.S. <a href="https://leadcentralaz.com/coverage-map/">See the coverage map</a>.</p>
     </div>
   </section>
 
@@ -156,7 +155,10 @@
     <div class="wrap narrow">
       <h2>Get yesterday's permits for your trade — free</h2>
       <p>Tell us your trade and your main city. We generate the sample from the same live feed subscribers get, and it lands the next morning.</p>
-      <form id="sampleRequestForm" novalidate>
+      <form id="sampleRequestForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="b9f27151-7eb3-4f7d-8809-85e49c76f481">
+        <input type="hidden" name="subject" value="Permit Central Arizona — free sample request">
+        <input type="hidden" name="source" value="permitcentralaz.com">
         <label>Full name *
           <input type="text" name="name" required autocomplete="name">
         </label>
@@ -201,7 +203,7 @@
         <button class="btn btn-large" type="submit">Send my free sample</button>
         <p class="form-msg" id="formMsg" role="status"></p>
       </form>
-      <p class="form-fineprint">Prototype note: on this local build the form saves your request to a local file/local storage only — nothing is sent anywhere and no sample is emailed until the service is activated by the owner.</p>
+      <p class="form-fineprint">Your request goes to the Lead Central team. We reply with yesterday's real permits for your trade and city.</p>
     </div>
   </section>
 
@@ -217,7 +219,7 @@
 
       <details>
         <summary>Are these exclusive leads?</summary>
-        <p>No, and we won't pretend otherwise. Permits are public records; anyone can look them up, and other services sell permit data too. What we sell is the work around the data: the nightly pull, the trade + adjacent-trade tagging, the 7 AM delivery, the scripts, and — on Curated — the call plans. We also cap subscriptions at 3 contractors per trade per territory, which no national feed does.</p>
+        <p>No, and we won't pretend otherwise. Permits are public records; anyone can look them up, and other services sell permit data too. What we sell is the work around the data: the nightly pull, the trade + adjacent-trade tagging, the 7 AM delivery, and the 7 AM delivery.</p>
       </details>
 
       <details>
@@ -232,7 +234,7 @@
 
       <details>
         <summary>Do I get the homeowner's phone number?</summary>
-        <p>Sometimes — where the public record publishes a phone, it's included. Most permit records publish the address and the permit holder/applicant name, not a homeowner phone. We never invent contact data. On the Curated plan, Top-10 leads include a phone number where one can be found from public and business records, plus a call plan; the Daily Feed gives you the address, the holder, and the knock/call scripts to work it.</p>
+        <p>Sometimes — where the public record publishes a phone, it's included. Most permit records publish the address and the permit holder/applicant name, not a homeowner phone. We never invent contact data.</p>
       </details>
 
       <details>
@@ -256,7 +258,6 @@
 <footer class="site-footer">
   <div class="wrap">
     <p><strong>Permit Central Arizona</strong> — a Blair Digital Studios service. Permit data is aggregated from public open-data sources published by Arizona city and county governments. Permit Central Arizona is an independent company and is not affiliated with, endorsed by, or acting on behalf of any government agency. Subscribers are responsible for compliance with TCPA, CAN-SPAM and Do-Not-Call rules when contacting anyone identified through this service.</p>
-    <p class="footer-status">LOCAL PROTOTYPE — NOT DEPLOYED. Sample data on this page is illustrative and labeled as such.</p>
   </div>
 </footer>
 

@@ -79,3 +79,5 @@ details p{color:var(--muted);margin:10px 0 2px}
 .site-footer{background:#17141f;color:#bdb4d6;padding:36px 0;font-size:13px}
 .footer-status{color:#fff;font-weight:700;letter-spacing:.4px}
 @media(max-width:640px){.hero h1{font-size:31px}.header-nav a:not(.btn){display:none}.sample-table{font-size:13px}}
+
+.table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
