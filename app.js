@@ -73,55 +73,85 @@ const SUPABASE_EDGE_ENDPOINT = "https://evrzrolchmycmkrwjcjk.supabase.co/functio
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV2cnpyb2xjaG15Y21rcndqY2prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3NDM1MTMsImV4cCI6MjExNDMxOTUxM30.BrXEqwcxSAEJL_feS0SwY8WAA-1PNkXHbBTXcH8oZr8";
 
 const form = document.getElementById("sampleRequestForm");
+let lastDelivery = { signature: "", email: false, stored: false };
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = document.getElementById("formMsg");
   if (!form.checkValidity()) {
-    msg.textContent = "Please complete the required fields (marked *).";
+    msg.textContent = "Please complete the required fields (marked *) and check the consent box.";
     form.reportValidity();
     return;
   }
   const data = Object.fromEntries(new FormData(form).entries());
+  ["name", "company", "email", "phone", "trade", "city"].forEach(k => data[k] = String(data[k] || "").trim());
+  if (["name", "company", "email", "phone", "trade", "city"].some(k => !data[k])) {
+    msg.textContent = "Please complete all required fields (marked *).";
+    return;
+  }
   data.consent = true;
-  data.requested_at = new Date().toISOString();
   data.source = "permitcentralaz.com";
   data.tags = "permitcentralaz.com, leadcentralaz.com, inquiry, sample-request";
-
   const dbRecord = {
     request_type: "sample",
     source: "permitcentralaz.com",
     feed: "Permit Central Arizona",
     short_plan: "Permit Central Arizona sample",
-    name: data.name || "",
-    business: data.company || "",
-    email: data.email || "",
-    phone: data.phone || "",
-    trade: data.trade || "",
-    territory: data.city || ""
+    name: data.name,
+    company: data.company,
+    business: data.company,
+    email: data.email,
+    phone: data.phone,
+    trade: data.trade,
+    territory: data.city,
+    note: "City: " + data.city
   };
-
   const button = form.querySelector('button[type="submit"]');
+  if (button.disabled) return;
   button.disabled = true;
   msg.textContent = "Sending your request…";
+  const signature = JSON.stringify(dbRecord);
+  if (lastDelivery.signature !== signature) lastDelivery = { signature, email: false, stored: false };
+  const state = lastDelivery;
 
+  async function send(url, options, check) {
+    for (let i = 0; i < 2; i++) {
+      try {
+        const response = await fetch(url, options);
+        const result = await response.json().catch(() => ({}));
+        if (response.ok && check(result)) return true;
+      } catch (_) {}
+    }
+    return false;
+  }
   try {
-    const [w3, sb] = await Promise.all([
-      fetch("https://api.web3forms.com/submit", {
+    const results = await Promise.all([
+      state.email ? true : send("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(data)
-      }).then(r => r.json().catch(() => ({}))).then(o => String(o.success) === "true").catch(() => false),
-      fetch(SUPABASE_EDGE_ENDPOINT, {
+      }, r => r && String(r.success) === "true"),
+      state.stored ? true : send(SUPABASE_EDGE_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json", "apikey": SUPABASE_ANON_KEY },
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+          "Accept": "application/json"
+        },
         body: JSON.stringify(dbRecord)
-      }).then(r => r.json().catch(() => ({}))).then(o => o && o.ok === true).catch(() => false)
+      }, r => r && r.ok === true)
     ]);
-    if (!w3 && !sb) throw new Error("delivery");
-    msg.textContent = "Thanks — your sample request is in. We will reply with yesterday's real permits for your trade and city.";
-    form.reset();
-  } catch (err) {
-    msg.textContent = "We could not confirm your request went through just now. Please try once more in a moment — your details are still in the form.";
+    state.email = results[0];
+    state.stored = results[1];
+    if (state.email && state.stored) {
+      msg.textContent = "Thanks — your sample request is in. We will email you yesterday’s real Arizona permits for your trade and city.".replace("’", "'");
+      form.reset();
+      lastDelivery = { signature: "", email: false, stored: false };
+    } else if (state.stored) {
+      msg.textContent = "Your request is saved, but the email notification could not be confirmed. Please submit again to retry the notification.";
+    } else {
+      msg.textContent = "We could not complete delivery just now. Please submit again to retry. Your details are still in the form.";
+    }
   } finally {
     button.disabled = false;
   }
